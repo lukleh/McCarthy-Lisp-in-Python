@@ -21,6 +21,8 @@ uv run mclispy-eval examples/subst.lisp
 uv run pytest
 ```
 
+In the REPL, try `(car '(a b))`, which prints `a`. An error ends the session, and so does Ctrl-C.
+
 The programs in [`examples/`](examples) are a good place to start:
 
 - `firstatom.lisp`, `member.lisp`, `reverse.lisp` and `flatten.lisp` work with lists.
