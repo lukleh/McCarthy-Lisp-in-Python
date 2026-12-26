@@ -8,8 +8,9 @@ it, like `examples/subst.lisp`, runs Lisp inside Lisp.
 It is a small project to read and play with, not a Lisp for real programs.
 
 It stays close to the original idea: only atoms, lists and the paper's few primitives, plus a few
-helpers in `core.lisp`. There are no numbers, strings, macros, comments, side effects or sequential
-execution.
+helpers in `core.lisp`. There are no numbers, strings, macros, comments, IO or sequential execution:
+a file is one expression. Unlike in the paper, a `lambda` remembers the variables from the place where
+it was created.
 
 ## Run
 
@@ -21,7 +22,8 @@ uv run mclispy-eval examples/subst.lisp
 uv run pytest
 ```
 
-In the REPL, try `(car '(a b))`, which prints `a`. An error ends the session, and so does Ctrl-C.
+In the REPL, try `(car '(a b))`, which prints `a`. `label` gives a value a name for the rest of the
+session. An error ends the session, and so does Ctrl-C.
 
 The programs in [`examples/`](examples) are a good place to start:
 
