@@ -5,6 +5,8 @@ A tiny educational Lisp interpreter inspired by Paul Graham's
 [`core.lisp`](mclispy/core.lisp) also defines the paper's `eval` in Lisp itself; a program that calls
 it, like `examples/subst.lisp`, runs Lisp inside Lisp.
 
+It is a small project to read and play with, not a Lisp for real programs.
+
 It stays close to the original idea: only atoms, lists and the paper's few primitives, plus a few
 helpers in `core.lisp`. There are no numbers, strings, macros, comments, side effects or sequential
 execution.
@@ -19,5 +21,9 @@ uv run mclispy-eval examples/subst.lisp
 uv run pytest
 ```
 
-[`examples/`](examples) has more programs. `subst.lisp` is the example from the paper, and
-`fixpoint-map.lisp` builds `map` without `label`, using a fixed-point combinator.
+The programs in [`examples/`](examples) are a good place to start:
+
+- `firstatom.lisp`, `member.lisp`, `reverse.lisp` and `flatten.lisp` work with lists.
+- `compose.lisp` composes two functions.
+- `subst.lisp` is the example from the paper.
+- `fixpoint-map.lisp` builds `map` without `label`, using a fixed-point combinator.
