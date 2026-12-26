@@ -165,6 +165,8 @@ class Procedure(object):
         self.env = env
 
     def __call__(self, *args):
+        # Lexical scope: the body sees the environment where the lambda was created.
+        # The eval in core.lisp has dynamic scope, as in the paper.
         env = self.env.copy()
         env.update(zip(self.parms, args))
         return leval(self.body, env)
