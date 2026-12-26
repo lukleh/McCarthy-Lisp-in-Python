@@ -1,106 +1,33 @@
 # McCarthy Lisp in Python
 
 A tiny educational Lisp interpreter inspired by Paul Graham's
-[Roots of Lisp](https://paulgraham.com/rootsoflisp.html).
+[Roots of Lisp](https://paulgraham.com/rootsoflisp.html). The interpreter is written in Python.
+[`core.lisp`](mclispy/core.lisp) also defines the paper's `eval` in Lisp itself; a program that calls
+it, like `examples/subst.lisp`, runs Lisp inside Lisp.
 
-This project intentionally stays close to the small original idea:
+It is a small project to read and play with, not a Lisp for real programs.
 
-- no IO or side effects
-- no sequential execution
-- no numbers or arithmetic
-- dynamic scope
+It stays close to the original idea: only atoms, lists and the paper's few primitives, plus a few
+helpers in `core.lisp`. There are no numbers, strings, macros, comments, IO or sequential execution:
+a file is one expression. Unlike in the paper, a `lambda` remembers the variables from the place where
+it was created.
 
-The execution model is part of the fun:
+## Run
 
-`your code -> Lisp eval written in Lisp -> Lisp eval written in Python -> result`
-
-## Supported language
-
-This interpreter supports the tiny symbolic Lisp used in the McCarthy /
-Graham "Roots of Lisp" lineage:
-
-- atoms and proper lists
-- quote syntax with both `quote` and `'`
-- the primitive forms `atom`, `eq`, `car`, `cdr`, `cons`, `cond`, `lambda`,
-  and `label`
-- dynamic scope
-
-The bundled core library adds a few useful definitions on top of that:
-
-- `null`
-- `and`
-- `not`
-- `append`
-- `pair`
-- `assoc`
-- `eval`
-
-What it does not support is just as important:
-
-- no numbers or arithmetic
-- no strings
-- no macros
-- no side effects or IO
-- no sequential execution forms
-- no comments syntax
-
-## Quick start
-
-The project now uses `uv` for environment and dependency management.
-
-```bash
-uv sync
-uv run pytest
-```
-
-## Common commands
-
-Evaluate a file:
-
-```bash
-uv run mclispy-eval examples/subst.lisp
-```
-
-Start the REPL:
+You need [uv](https://github.com/astral-sh/uv).
 
 ```bash
 uv run mclispy-repl
+uv run mclispy-eval examples/subst.lisp
+uv run pytest
 ```
 
-## justfile
+In the REPL, try `(car '(a b))`, which prints `a`. `label` gives a value a name for the rest of the
+session. An error ends the session, and so does Ctrl-C.
 
-If you use `just`, the common tasks are wrapped for convenience:
+The programs in [`examples/`](examples) are a good place to start:
 
-```bash
-just sync
-just test
-just repl
-just eval examples/subst.lisp
-```
-
-## Example programs
-
-Runnable example programs live in [`examples/`](/home/lukas/projects/McCarthy-Lisp-in-Python/examples).
-
-- `examples/eq.lisp`: smallest smoke test
-- `examples/subst.lisp`: the meta-circular substitution example
-- `examples/firstatom.lisp`: recursively find the leftmost atom in a nested list
-- `examples/reverse.lisp`: reverse a flat symbolic list
-- `examples/member.lisp`: test symbolic membership in a list
-- `examples/flatten.lisp`: flatten a nested symbolic list
-- `examples/compose.lisp`: compose two anonymous functions and apply the result
-- `examples/fixpoint-map.lisp`: a Y-combinator-style example using an
-  applicative-order fixed-point combinator to build `map` without `label`
-
-## Project notes
-
-- Python 3.10+ is supported.
-- The package metadata, entry points, and lockfile have been updated so the repo
-  behaves like a normal modern Python project.
-- Debugging is still intentionally minimal. If evaluation goes wrong, this is
-  still a small interpreter project, not a batteries-included tooling stack.
-
-## Status
-
-This is best treated as a compact interpreter experiment and reading project,
-not a production Lisp implementation.
+- `firstatom.lisp`, `member.lisp`, `reverse.lisp` and `flatten.lisp` work with lists.
+- `compose.lisp` composes two functions.
+- `subst.lisp` is the example from the paper.
+- `fixpoint-map.lisp` builds `map` without `label`, using a fixed-point combinator.
